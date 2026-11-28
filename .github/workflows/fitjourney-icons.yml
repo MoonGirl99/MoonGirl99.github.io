@@ -1,0 +1,28 @@
+name: Generate FitJourney PNG icons
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'fitjourney/icon.svg'
+      - '.github/workflows/fitjourney-icons.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SVG renderer
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+      - name: Render PNG icons
+        run: |
+          rsvg-convert -w 180 -h 180 fitjourney/icon.svg -o fitjourney/apple-touch-icon.png
+          rsvg-convert -w 192 -h 192 fitjourney/icon.svg -o fitjourney/icon-192.png
+          rsvg-convert -w 512 -h 512 fitjourney/icon.svg -o fitjourney/icon-512.png
+      - name: Commit generated icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fitjourney/apple-touch-icon.png fitjourney/icon-192.png fitjourney/icon-512.png
+          git diff --cached --quiet || (git commit -m "Generate FitJourney PNG app icons" && git push)
