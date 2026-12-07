@@ -1,4 +1,4 @@
-const CACHE='fitjourney-gh-pages-v15';
+const CACHE='fitjourney-gh-pages-v16';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 // Only app caches are removed; personal data lives in localStorage and is never touched here.
