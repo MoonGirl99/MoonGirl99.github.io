@@ -1,5 +1,5 @@
-const CACHE='fitjourney-gh-pages-v20';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
+const CACHE='fitjourney-gh-pages-v22';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./foods.json'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 // Only app caches are removed; personal data lives in localStorage and is never touched here.
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('fitjourney-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
